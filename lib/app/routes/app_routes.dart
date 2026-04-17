@@ -1,0 +1,54 @@
+// ignore_for_file: constant_identifier_names
+
+abstract class AppRoutes {
+  static const AUTH_CHECKER = '/auth-checker';
+  static const HOME = '/home';
+  static const LOGIN = '/login';
+  static const REGISTER = '/register';
+  static const ACCOUNT = '/account';
+  static const OTP_VERIFY = '/otp-verification';
+  static const FORGOT_PASSWORD = '/forgot-password';
+  static const SEARCH = '/search';
+  static const FLASHCARD = '/flashcard';
+  static const FLASHCARD_PREVIEW = '/flashcard-preview';
+  static const FLASHCARD_QUIZ = '/flashcard-quiz';
+  static const FLASHCARD_SUMMARY = '/flashcard-summary';
+  static const LISTENING = '/listening';
+  static const LISTENING_PREVIEW = '/listening-preview';
+  static const LISTENING_PRACTICE = '/listening-practice';
+  static const LISTENING_QUIZ = '/listening-quiz';
+  static const LISTENING_SUMMARY = '/listening-summary';
+  static const EDIT_INFOMATION = '/edit-info';
+  static const CHANGE_PASS = '/change-pass';
+  static const CLASSROOM = '/classroom';
+  static const READING = '/reading';
+  static const READING_PREVIEW = '/reading-preview';
+  static const READING_CONTENT = '/reading-content';
+  static const READING_VOCAB = '/reading-vocab';
+  static const READING_QUIZ = '/reading-quiz';
+  static const READING_SUMMARY = '/reading-summary';
+  static const LEADERBOARD = '/leaderboard';
+  static const PROGRESS = '/progress';
+  static const NOTIFICATIONS = '/notifications';
+  static const ACHIEVEMENTS = '/achievements';
+  static const ADMIN_DASHBOARD = '/admin-dashboard';
+  static const ADMIN_USER_MANAGE = '/admin-user-manage';
+  static const ADMIN_LESSON_CATEGORY = '/admin-lesson-category';
+  static const ADMIN_FLASHCARD_MANAGE = '/admin-flashcard-manage';
+  static const ADMIN_LISTENING_MANAGE = '/admin-listening-manage';
+  static const ADMIN_READING_MANAGE = '/admin-reading-manage';
+  static const ADMIN_SPEAKING_MANAGE = '/admin-speaking-manage';
+  static const ADMIN_ESSAY_MANAGE = '/admin-essay-manage';
+  static const ADMIN_COMMUNITY_MANAGE = '/admin-community-manage';
+  static const ADMIN_NOTIFICATION_MANAGE = '/admin-notification-manage';
+  static const ADMIN_AI_SETTINGS = '/admin-ai-settings';
+  static const ADMIN_VIP_MANAGE = '/admin-vip-manage';
+  static const ESSAY = '/essay';
+  static const GAME = '/game';
+  static const COURSES = '/courses';
+  static const LESSON_DETAIL = '/lesson-detail';
+  static const SPEAKING_PRACTICE = '/speaking-practice';
+  static const COMMUNITY = '/community';
+  static const AI_CHATBOT = '/ai-chatbot';
+  static const CHECKOUT = '/checkout';
+}

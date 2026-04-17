@@ -1,0 +1,114 @@
+﻿Analyzing mobile_English-master...                              
+
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\app\components\states\empty_state.dart:31:39 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\app\components\states\empty_state.dart:31:71 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\app\components\states\error_state.dart:26:35 - deprecated_member_use
+warning - The value of the field '_flashcardService' isn't used - lib\app\modules\Search\controllers\search_controller.dart:17:26 - unused_field
+   info - Don't invoke 'print' in production code - lib\app\modules\Search\controllers\search_controller.dart:53:7 - avoid_print
+   info - Unnecessary instance of 'Container' - lib\app\modules\Search\views\search_view.dart:66:28 - avoid_unnecessary_containers
+  error - Undefined name 'AppRoutes' - lib\app\modules\Search\views\search_view.dart:132:58 - undefined_identifier
+  error - The method 'addToFlashcard' isn't defined for the type 'SearchWordController' - lib\app\modules\Search\views\widgets\search_item.dart:20:20 - undefined_method
+   info - Don't invoke 'print' in production code - lib\app\modules\account\controllers\account_controller.dart:38:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\app\modules\account\controllers\account_controller.dart:42:9 - avoid_print
+   info - Don't invoke 'print' in production code - lib\app\modules\account\controllers\account_controller.dart:46:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\app\modules\account\controllers\account_controller.dart:51:9 - avoid_print
+   info - Don't invoke 'print' in production code - lib\app\modules\account\controllers\account_controller.dart:54:9 - avoid_print
+   info - Don't invoke 'print' in production code - lib\app\modules\account\controllers\account_controller.dart:57:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\app\modules\account\controllers\account_controller.dart:87:7 - avoid_print
+  error - Undefined name 'Get' - lib\app\modules\account\views\account_view.dart:26:30 - undefined_identifier
+  error - Undefined name 'AppRoutes' - lib\app\modules\account\views\account_view.dart:26:42 - undefined_identifier
+   info - The file name 'change-pass-view.dart' isn't a lower_case_with_underscores identifier - lib\app\modules\account\views\change-pass-view.dart:1:1 - file_names
+   info - The file name 'CustomText.dart' isn't a lower_case_with_underscores identifier - lib\app\modules\account\views\widgets\CustomText.dart:1:1 - file_names
+warning - Dead code - lib\app\modules\account\views\widgets\button_management.dart:96:17 - dead_code
+   info - The file name 'change-pass-button.dart' isn't a lower_case_with_underscores identifier - lib\app\modules\account\views\widgets\change-pass-button.dart:1:1 - file_names
+   info - The file name 'update-info-button.dart' isn't a lower_case_with_underscores identifier - lib\app\modules\account\views\widgets\update-info-button.dart:1:1 - file_names
+   info - The file name 'user-info-row.dart' isn't a lower_case_with_underscores identifier - lib\app\modules\account\views\widgets\user-info-row.dart:1:1 - file_names
+   info - Don't invoke 'print' in production code - lib\app\modules\admin\controllers\admin_controller.dart:37:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\app\modules\admin\controllers\admin_controller.dart:50:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\app\modules\admin\controllers\admin_controller.dart:72:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\app\modules\admin\controllers\admin_controller.dart:110:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\app\modules\admin\controllers\admin_controller.dart:157:7 - avoid_print
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\app\modules\admin\views\admin_dashboard_view.dart:91:51 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\app\modules\admin\views\admin_dashboard_view.dart:133:51 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\app\modules\admin\views\admin_dashboard_view.dart:138:47 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\app\modules\admin\views\admin_dashboard_view.dart:154:54 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\app\modules\admin\views\lesson_category_view.dart:54:45 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\app\modules\admin\views\lesson_category_view.dart:56:26 - deprecated_member_use
+   info - The variable name 'RxSections' isn't a lowerCamelCase identifier - lib\app\modules\admin\views\listening_manage_view.dart:69:40 - non_constant_identifier_names
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\app\modules\admin\views\user_manage_view.dart:35:48 - deprecated_member_use
+warning - Dead code - lib\app\modules\course\views\first.dart:89:45 - dead_code
+warning - Dead code - lib\app\modules\course\views\first.dart:94:38 - dead_code
+warning - The left operand can't be null, so the right operand is never executed - lib\app\modules\course\views\speaking_practice.dart:347:37 - dead_null_aware_expression
+   info - The file name 'editInfomation_binding.dart' isn't a lower_case_with_underscores identifier - lib\app\modules\edit_infomation\bindings\editInfomation_binding.dart:1:1 - file_names
+   info - Don't invoke 'print' in production code - lib\app\modules\edit_infomation\controllers\edit_infomation_controller.dart:42:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\app\modules\edit_infomation\controllers\edit_infomation_controller.dart:79:7 - avoid_print
+   info - The file name 'EssayDetailView.dart' isn't a lower_case_with_underscores identifier - lib\app\modules\essay\views\EssayDetailView.dart:1:1 - file_names
+   info - Invalid use of a private type in a public API - lib\app\modules\essay\views\EssayDetailView.dart:10:3 - library_private_types_in_public_api
+   info - The file name 'FullEssayView.dart' isn't a lower_case_with_underscores identifier - lib\app\modules\essay\views\FullEssayView.dart:1:1 - file_names
+  error - Methods can't be invoked in constant expressions - lib\app\modules\essay\views\essay_list_view.dart:9:38 - const_eval_method_invocation
+  error - Can't define the 'const' constructor because the field 'controller' is initialized with a non-constant value - lib\app\modules\essay\views\essay_list_view.dart:11:3 - const_constructor_with_field_initialized_by_non_const
+   info - Don't invoke 'print' in production code - lib\app\modules\flashcard\controllers\flashcard_controller.dart:199:11 - avoid_print
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\app\modules\flashcard\views\flashcard_preview_view.dart:84:49 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\app\modules\flashcard\views\flashcard_quiz_view.dart:54:51 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\app\modules\flashcard\views\flashcard_summary_view.dart:40:51 - deprecated_member_use
+   info - Don't invoke 'print' in production code - lib\app\modules\game\controllers\fish_game_controller.dart:29:9 - avoid_print
+   info - Don't invoke 'print' in production code - lib\app\modules\game\controllers\fish_game_controller.dart:32:7 - avoid_print
+   info - The getter 'randomFakeMeaning' recursively returns itself - lib\app\modules\game\controllers\fish_game_controller.dart:64:52 - recursive_getters
+   info - Invalid use of a private type in a public API - lib\app\modules\game\views\fish_game_view.dart:11:3 - library_private_types_in_public_api
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\app\modules\game\views\fish_game_view.dart:141:40 - deprecated_member_use
+   info - The file name 'wavePainer.dart' isn't a lower_case_with_underscores identifier - lib\app\modules\game\views\wavePainer.dart:1:1 - file_names
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\app\modules\game\views\wavePainer.dart:11:29 - deprecated_member_use
+  error - The method 'snapshot' isn't defined for the type 'DocumentReference' - lib\app\modules\gamification\controllers\gamification_controller.dart:31:68 - undefined_method
+   info - Don't invoke 'print' in production code - lib\app\modules\gamification\controllers\gamification_controller.dart:72:7 - avoid_print
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\app\modules\gamification\views\achievements_view.dart:52:72 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\app\modules\gamification\views\achievements_view.dart:53:75 - deprecated_member_use
+warning - The value of the local variable 'height' isn't used - lib\app\modules\gamification\views\leaderboard_view.dart:76:18 - unused_local_variable
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\app\modules\gamification\views\leaderboard_view.dart:122:51 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\app\modules\gamification\views\leaderboard_view.dart:135:54 - deprecated_member_use
+   info - Empty catch block - lib\app\modules\listening\controllers\listening_controller.dart:63:17 - empty_catches
+   info - Invalid use of a private type in a public API - lib\app\modules\listening\views\listening_practice_view.dart:11:3 - library_private_types_in_public_api
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\app\modules\listening\views\listening_summary_view.dart:40:51 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\app\modules\notifications\views\notification_view.dart:39:74 - deprecated_member_use
+   info - Don't invoke 'print' in production code - lib\app\modules\progress\controllers\progress_controller.dart:44:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\app\modules\progress\controllers\progress_controller.dart:65:7 - avoid_print
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\app\modules\progress\views\progress_view.dart:44:28 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\app\modules\progress\views\progress_view.dart:46:47 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\app\modules\progress\views\progress_view.dart:87:30 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\app\modules\progress\views\progress_view.dart:89:49 - deprecated_member_use
+   info - Empty catch block - lib\app\modules\reading\controllers\reading_controller.dart:37:17 - empty_catches
+   info - Invalid use of a private type in a public API - lib\app\modules\reading\views\reading_content_view.dart:10:3 - library_private_types_in_public_api
+   info - Invalid use of a private type in a public API - lib\app\modules\reading\views\reading_detail_view.dart:11:3 - library_private_types_in_public_api
+   info - 'groupValue' is deprecated and shouldn't be used. Use a RadioGroup ancestor to manage group value instead. This feature was deprecated after v3.32.0-0.0.pre - lib\app\modules\reading\views\reading_detail_view.dart:98:29 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\app\modules\reading\views\reading_detail_view.dart:102:52 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\app\modules\reading\views\reading_detail_view.dart:104:54 - deprecated_member_use
+   info - 'onChanged' is deprecated and shouldn't be used. Use RadioGroup to handle value change instead. This feature was deprecated after v3.32.0-0.0.pre - lib\app\modules\reading\views\reading_detail_view.dart:107:29 - deprecated_member_use
+   info - Invalid use of a private type in a public API - lib\app\modules\reading\views\reading_quiz_view.dart:9:3 - library_private_types_in_public_api
+   info - 'groupValue' is deprecated and shouldn't be used. Use a RadioGroup ancestor to manage group value instead. This feature was deprecated after v3.32.0-0.0.pre - lib\app\modules\reading\views\reading_quiz_view.dart:70:31 - deprecated_member_use
+   info - 'onChanged' is deprecated and shouldn't be used. Use RadioGroup to handle value change instead. This feature was deprecated after v3.32.0-0.0.pre - lib\app\modules\reading\views\reading_quiz_view.dart:72:31 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\app\modules\reading\views\reading_summary_view.dart:40:51 - deprecated_member_use
+  error - Methods can't be invoked in constant expressions - lib\app\modules\reading\views\reading_view.dart:9:40 - const_eval_method_invocation
+  error - Can't define the 'const' constructor because the field 'controller' is initialized with a non-constant value - lib\app\modules\reading\views\reading_view.dart:11:3 - const_constructor_with_field_initialized_by_non_const
+   info - The file name 'CustomUser.dart' isn't a lower_case_with_underscores identifier - lib\models\CustomUser.dart:1:1 - file_names
+   info - The file name 'Flashcard.dart' isn't a lower_case_with_underscores identifier - lib\models\Flashcard.dart:1:1 - file_names
+   info - The file name 'LanguageToolError.dart' isn't a lower_case_with_underscores identifier - lib\models\LanguageToolError.dart:1:1 - file_names
+   info - The file name 'speaking_topic .dart' isn't a lower_case_with_underscores identifier - lib\models\speaking_topic .dart:1:1 - file_names
+   info - Don't invoke 'print' in production code - lib\services\languagetoolservice.dart:25:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\listening_service.dart:27:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\reading_service.dart:24:7 - avoid_print
+
+flutter : 95 issues found. 
+(ran in 4.4s)
+At line:1 char:1
++ flutter analyze --no-pub 
+2>&1 | Out-File -FilePath 
+"C:\Users\ngodn\Do ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~
+    + CategoryInfo         
+     : NotSpecified: (95   
+  issues found. (ran in    
+ 4.4s):String) [], Remo    
+teException
+    + FullyQualifiedErrorI 
+   d : NativeCommandError
+ 

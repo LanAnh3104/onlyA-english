@@ -1,0 +1,340 @@
+// ignore_for_file: avoid_print, deprecated_member_use, unnecessary_null_comparison
+
+import 'dart:math';
+
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:get/get.dart';
+import 'package:google_sign_in/google_sign_in.dart';
+import 'package:mailer/mailer.dart';
+import 'package:mailer/smtp_server.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:flutter/material.dart';
+
+import '../../../themes/snackbar.dart';
+
+class AuthController extends GetxController {
+  final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
+  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+
+  Rx<User?> currentUser = Rx<User?>(null);
+  RxBool isAdmin = false.obs;
+  RxBool isVip = false.obs;
+  RxBool isRegistering = false.obs;
+
+  // Inline status message for forms
+  RxString statusMessage = ''.obs;
+  Rx<Color> statusColor = Colors.transparent.obs;
+  Rx<IconData> statusIcon = Icons.info_outline.obs;
+
+  void setStatus(String message, Color color, IconData icon) {
+    statusMessage.value = message;
+    statusColor.value = color;
+    statusIcon.value = icon;
+  }
+
+  void clearStatus() {
+    statusMessage.value = '';
+    statusColor.value = Colors.transparent;
+    statusIcon.value = Icons.info_outline;
+  }
+
+  @override
+  void onInit() {
+    super.onInit();
+    // Theo dõi trạng thái người dùng
+    currentUser.bindStream(_firebaseAuth.authStateChanges());
+    
+    // Kiểm tra quyền Admin khi Auth thay đổi
+    ever(currentUser, (user) {
+      if (user != null) {
+        checkAdminRole(user.uid);
+      } else {
+        isAdmin.value = false;
+        isVip.value = false;
+      }
+    });
+  }
+
+  Future<void> checkAdminRole(String uid) async {
+    try {
+      final doc = await _firestore.collection('users').doc(uid).get();
+      if (doc.exists) {
+        final role = doc.get('role');
+        isAdmin.value = role == 'admin';
+        
+        // Cũng kiểm tra trạng thái VIP
+        isVip.value = doc.data()?.containsKey('isVip') == true ? doc.get('isVip') : false;
+      }
+    } catch (e) {
+      isAdmin.value = false;
+      isVip.value = false;
+    }
+  }
+
+  Future<User?> getLoggedIUser() async {
+    final prefs = await SharedPreferences.getInstance();
+    String? email =
+        prefs.getString('email'); // Lấy email đã lưu trong SharedPreferences
+    if (email != null) {
+      // Nếu có email trong SharedPreferences, trả về thông tin người dùng
+      return _firebaseAuth.currentUser;
+    }
+    return null;
+  }
+
+  bool hasUser({required String email}) {
+    Future<List<String>> userCredential =
+        _firebaseAuth.fetchSignInMethodsForEmail(email);
+    if (userCredential != null) return true;
+    return false;
+  }
+
+  String? get displayName => currentUser.value?.displayName; // Lấy tên hiển thị
+
+  Future<bool> register(
+      String email, String password, String displayName) async {
+    if (isRegistering.value) return false;
+    isRegistering.value = true;
+    try {
+      // Thực hiện đăng ký với Firebase (Firebase sẽ tự kiểm tra nếu email đã tồn tại)
+      UserCredential userCredential =
+          await _firebaseAuth.createUserWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+
+      if (userCredential.user != null) {
+        // Cập nhật display name trong Firebase Auth
+        await userCredential.user!.updateDisplayName(displayName);
+
+        // Lưu thông tin vào Firestore
+        await saveAdditionalUserInfo(userCredential.user!, displayName);
+
+        // Lưu email vào SharedPreferences
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setString('email', email);
+
+        SnackBarCustom.GetSnackBarSuccess(
+            title: 'Thành công', content: 'Đăng ký tài khoản thành công!');
+
+        return true;
+      }
+
+      return false;
+    } catch (e) {
+      print('Register Error: $e');
+      String errorMessage = 'Đăng ký thất bại. Vui lòng thử lại.';
+      if (e is FirebaseAuthException) {
+        errorMessage = _getVietnameseErrorMessage(e.code);
+      }
+      setStatus(errorMessage, const Color(0xFFEF4444), Icons.error_outline_rounded);
+      return false;
+    } finally {
+      isRegistering.value = false;
+    }
+  }
+
+  Future<bool> verifyOTP(String email, String inputOTP) async {
+    try {
+      DocumentSnapshot otpDoc =
+          await _firestore.collection('otps').doc(email).get();
+
+      if (otpDoc.exists && otpDoc['otp'] == inputOTP) {
+        await _firestore
+            .collection('otps')
+            .doc(email)
+            .delete(); // Xoá OTP sau khi xác minh
+        return true;
+      }
+      return false;
+    } catch (e) {
+      print('OTP Verification Error: $e');
+      return false;
+    }
+  }
+
+  // Tạo mã OTP ngẫu nhiên
+  String generateOTP() {
+    Random random = Random();
+    return (100000 + random.nextInt(900000)).toString(); // 6 chữ số
+  }
+
+  // Lưu OTP vào Firestore
+  Future<void> saveOTP(String email, String otp) async {
+    await _firestore.collection('otps').doc(email).set({'otp': otp});
+  }
+
+  // Gửi OTP qua email
+  Future<void> sendOTPEmail(String email, String otp) async {
+    String username = 'quyok8080@gmail.com'; // Địa chỉ email của bạn
+    String password = 'uaab ylsf uikl mnnd'; // Mật khẩu email
+
+    final smtpServer =
+        gmail(username, password); // Hoặc cấu hình SMTP của riêng bạn
+    final message = Message()
+      ..from = Address(username, 'OnlyA English')
+      ..recipients.add(email)
+      ..subject = 'Your OTP Code'
+      ..text = 'Your OTP code is: $otp';
+
+    try {
+      final sendReport = await send(message, smtpServer);
+      print('OTP Sent: ${sendReport.toString()}');
+    } catch (e) {
+      print('OTP Send Error: $e');
+    }
+  }
+
+  // Gửi OTP qua email
+  Future<void> reSendOTPEmail(String email) async {
+    //Xoá otp trước đã lưu
+    DocumentSnapshot otpDoc =
+        await _firestore.collection('otps').doc(email).get();
+
+    if (otpDoc.exists) {
+      await _firestore
+          .collection('otps')
+          .doc(email)
+          .delete(); // Xoá OTP sau khi xác minh
+    }
+    //Tạo otp mới
+    String otp = generateOTP();
+    saveOTP(email, otp);
+    //Gửi email
+    sendOTPEmail(email, otp);
+  }
+
+  // Gửi email khôi phục mật khẩu
+  Future<bool> sendPasswordResetEmail(String email) async {
+    try {
+      // Gửi email khôi phục mật khẩu
+      await _firebaseAuth.sendPasswordResetEmail(email: email);
+      return true; // Email gửi thành công
+    } catch (e) {
+      print('Password Reset Error: $e');
+      return false; // Gửi email thất bại
+    }
+  }
+
+  Future<void> saveAdditionalUserInfo(User user, String displayName, {String dateOfBirth = "01/01/0001", String sex = "Khác"}) async {
+    try {
+      final userDoc = _firestore.collection('users').doc(user.uid);
+      await userDoc.set({
+        'uid': user.uid,
+        'email': user.email,
+        'displayName': displayName,
+        'dateOfBirth': dateOfBirth,
+        'sex': sex,
+        'role': 'user', // Mặc định là user
+        'points': 0,
+        'streak': 0,
+        'level': 1,
+        'completedCourses': [],
+        'unlocked_badges': [],
+        'createdAt': FieldValue.serverTimestamp(),
+      }, SetOptions(merge: true));
+      print('Additional user info saved for: ${user.uid}');
+    } catch (e) {
+      print('Error saving additional user info: $e');
+      rethrow;
+    }
+  }
+
+
+  Future<String?> login(String email, String password) async {
+    try {
+      UserCredential userCredential =
+          await _firebaseAuth.signInWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+
+      if (userCredential.user != null) {
+        // Chờ kiểm tra quyền admin hoàn tất trước khi tiếp tục
+        await checkAdminRole(userCredential.user!.uid);
+        
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setString('email', email);
+
+        clearStatus(); // Xóa thông báo lỗi khi đăng nhập thành công
+        return null; // Trả về null nghĩa là thành công
+      }
+      return 'Đăng nhập thất bại. Vui lòng thử lại.';
+    } on FirebaseAuthException catch (e) {
+      print('Firebase Login Error: [${e.code}] ${e.message}');
+      final msg = _getVietnameseErrorMessage(e.code);
+      setStatus(msg, const Color(0xFFEF4444), Icons.error_outline_rounded);
+      return msg;
+    } catch (e) {
+      print('General Login Error: $e');
+      final msg = 'Đã xảy ra lỗi hệ thống: $e';
+      setStatus(msg, const Color(0xFFEF4444), Icons.error_outline_rounded);
+      return msg;
+    }
+  }
+
+  String _getVietnameseErrorMessage(String code) {
+    switch (code) {
+      case 'user-not-found':
+        return 'Người dùng không tồn tại. Vui lòng kiểm tra lại email.';
+      case 'wrong-password':
+        return 'Mật khẩu không chính xác.';
+      case 'invalid-email':
+        return 'Email không hợp lệ.';
+      case 'user-disabled':
+        return 'Tài khoản này đã bị vô hiệu hóa.';
+      case 'too-many-requests':
+        return 'Quá nhiều yêu cầu. Vui lòng thử lại sau.';
+      case 'invalid-credential':
+        return 'Thông tin đăng nhập không chính xác hoặc đã hết hạn.';
+      case 'network-request-failed':
+        return 'Lỗi kết nối mạng. Vui lòng kiểm tra internet.';
+      case 'email-already-in-use':
+        return 'Email này đã được đăng ký bởi một tài khoản khác.';
+      case 'weak-password':
+        return 'Mật khẩu quá yếu. Vui lòng chọn mật khẩu mạnh hơn.';
+      default:
+        return 'Đã xảy ra lỗi xác thực. Vui lòng thử lại ($code)';
+    }
+  }
+
+  RxBool isPasswordVisible = false.obs;
+
+  void togglePasswordVisibility() {
+    isPasswordVisible.value = !isPasswordVisible.value;
+  }
+
+  // Phương thức đăng xuất
+  Future<void> logout() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      bool isGoogleLogin =
+          prefs.getBool('isGoogleLogin') ?? false; // Kiểm tra isGoogleLogin
+
+      if (isGoogleLogin) {
+        // Nếu đã đăng nhập bằng Google, thực hiện đăng xuất Google
+        await GoogleSignIn().signOut();
+        print("Logged out from Google");
+
+        // Cập nhật trạng thái trong SharedPreferences (xóa isGoogleLogin)
+        await prefs.remove('isGoogleLogin');
+        Get.offAllNamed('/login');
+      } else {
+        // Đăng xuất khỏi Firebase
+        await _firebaseAuth.signOut();
+
+        // Xóa thông tin đăng nhập từ SharedPreferences
+        await prefs.remove('email');
+        Get.offAllNamed('/login');
+      }
+    } catch (e) {
+      Get.snackbar(
+        'Error',
+        'An error occurred while logging out: $e',
+        snackPosition: SnackPosition.TOP,
+      );
+    }
+  }
+}
