@@ -1,4 +1,6 @@
 # onlya_english
+## 🎨 Figma Design
+https://www.figma.com/design/0ljLcoZiH9biYd6AQE5Vhs/MOBILE_ENGLISH?node-id=139-2&t=9x86cXMcWqzKstiH-1
 
 ![image](https://github.com/user-attachments/assets/4a950456-65b7-45be-928d-acded7462dbb)
 
